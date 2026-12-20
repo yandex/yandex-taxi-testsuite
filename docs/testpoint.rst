@@ -20,7 +20,7 @@ interface:
 
   POST /testpoint HTTP/1.0
   Host: mockerver
-  Content-Type: appication/json
+  Content-Type: application/json
 
   {"name": "foo", "data": {"foo": "bar"}}
 
@@ -35,7 +35,7 @@ Service code example:
       json::Value data;
       data["foo"] = "bar";
       const auto response = testpoint::Call("foo", data);
-      if (respone) {
+      if (response) {
          // process response if required
       }
     }

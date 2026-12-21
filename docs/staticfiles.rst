@@ -6,7 +6,7 @@ Working with static files
 .. currentmodule:: testsuite.plugins.common
 
 Testsuite provides functions to work with static files associated with
-testscase. It searches for files in static directoy relative to the current
+testcase. It searches for files in static directory relative to the current
 file.
 If your tests is located in ``tests/test_foo.py`` testsuite will search for
 the static file ``filename.txt`` in the following order:

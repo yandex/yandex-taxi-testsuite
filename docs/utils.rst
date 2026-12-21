@@ -157,7 +157,7 @@ Partial dict matching
 
 .. autoclass:: PartialDict
 
-Recusive partial dict matching
+Recursive partial dict matching
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. autofunction:: recursive_partial_dict
@@ -180,7 +180,7 @@ Unordered list
 
 .. autofunction:: unordered_list
 
-Value captuing
+Value capturing
 --------------
 
 .. autoclass:: Capture

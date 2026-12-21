@@ -2,7 +2,7 @@
 import pytest
 
 import testsuite
-from testsuite.mockserver import classes, exceptions, server
+from testsuite.mockserver import exceptions, server
 
 
 @pytest.fixture

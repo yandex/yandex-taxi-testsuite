@@ -1,12 +1,8 @@
-import platform
-from typing import Any
-
-import aiohttp
 import pytest
 
 import testsuite
 from testsuite.daemons import service_client
-from testsuite.mockserver import classes, server
+from testsuite.mockserver import server
 
 
 @pytest.fixture

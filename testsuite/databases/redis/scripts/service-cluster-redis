@@ -158,6 +158,27 @@ wait_redis_nodes_ready() {
         due to incomplete CLUSTER SLOTS output or cluster_state other than ok."
 }
 
+start_redis_node() {
+    local output
+    if output=$("$REDIS_SERVER" "$@" 2>&1); then
+        [ -z "$output" ] || printf '%s\n' "$output"
+        return 0
+    fi
+
+    if [ "$REDIS_HOST" = 127.0.0.1 ] || [ "$REDIS_HOST" = ::1 ]; then
+        case "$output" in
+            *'cluster-bus-port-protected-mode is enabled but tls-cluster is disabled'*)
+                # Only newer Redis accepts this option. Keep the test bus on loopback.
+                "$REDIS_SERVER" "$@" --bind "$REDIS_HOST" --cluster-bus-port-protected-mode no
+                return
+                ;;
+        esac
+    fi
+
+    printf '%s\n' "$output" >&2
+    return 1
+}
+
 start() {
     rm -rf $REDIS_DATADIR
 
@@ -172,12 +193,12 @@ start() {
         datadir=$REDIS_DATADIR/$port
         echo "Starting redis cluster node on $port $logfile ..."
         mkdir -p $datadir
-        $REDIS_SERVER $config \
-                      --pidfile $pidfile \
-                      --dir $datadir \
-                      --port $port \
-                      --dbfilename redis_cluster$port.db \
-                      --logfile "$logfile" || {
+        start_redis_node "$config" \
+                         --pidfile "$pidfile" \
+                         --dir "$datadir" \
+                         --port "$port" \
+                         --dbfilename "redis_cluster$port.db" \
+                         --logfile "$logfile" || {
             dump_log_stderr "$logfile"
             die "Failed to start redis ($port) server"
         }

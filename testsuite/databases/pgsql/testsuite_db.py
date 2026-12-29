@@ -43,10 +43,8 @@ class AppliedSchemaHashes:
         """Get hash of schema applied to a database"""
         return self._hash_by_dbname.get(dbname, None)
 
-    def set_hash(self, dbname: str, schema_hash: str):
-        """Store in testsuite database and remember locally a hash of schema
-        applied to a database
-        """
+    def set_hash(self, dbname: str, schema_hash: str | None):
+        """Store the applied schema hash, or None to invalidate it."""
         self._hash_by_dbname[dbname] = schema_hash
 
         with self._pool.get_connection() as conn:
@@ -57,7 +55,7 @@ class AppliedSchemaHashes:
                 )
 
     @utils.cached_property
-    def _hash_by_dbname(self) -> dict[str, str]:
+    def _hash_by_dbname(self) -> dict[str, str | None]:
         with self._pool.get_connection() as conn:
             with conn.cursor() as cursor:
                 cursor.execute(SELECT_DB_HASH_TEMPLATE)

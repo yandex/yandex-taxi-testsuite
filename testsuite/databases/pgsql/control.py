@@ -273,6 +273,9 @@ class PgControl:
             if applied_hash is not None and current_hash == applied_hash:
                 logger.debug('Shard %s: schema is up to date', shard.dbname)
             else:
+                if applied_hash is not None:
+                    # A failed update must not leave the old hash valid.
+                    self._applied_schema_hashes.set_hash(shard.dbname, None)
                 self._create_database(shard.dbname)
                 self._apply_schema(shard)
                 self._applied_schema_hashes.set_hash(
